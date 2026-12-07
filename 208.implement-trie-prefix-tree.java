@@ -6,21 +6,52 @@
 
 // @lc code=start
 class Trie {
+    private TrieNode root;
+    
+    private static class TrieNode {
+        TrieNode[] children = new TrieNode[26];
+        boolean isEndOfWord;
+    }
 
     public Trie() {
-        
+        root = new TrieNode();
     }
     
     public void insert(String word) {
-        
+        TrieNode curr = root;
+        for (char c : word.toCharArray()) {
+            if (curr.children[c - 'a'] == null) {
+                TrieNode newNode = new TrieNode();
+                curr.children[c - 'a'] = newNode;
+            }
+            curr = curr.children[c - 'a'];
+        }
+        curr.isEndOfWord = true;
     }
     
     public boolean search(String word) {
-        
+        TrieNode curr = root;
+        for (char c : word.toCharArray()) {
+            if (curr.children[c - 'a'] == null) {
+                return false;
+            }
+            curr = curr.children[c - 'a'];
+        }
+        if(curr.isEndOfWord == true)
+            return true;
+        else
+            return false;
     }
     
     public boolean startsWith(String prefix) {
-        
+        TrieNode curr = root;
+        for (char c : prefix.toCharArray()) {
+            if (curr.children[c - 'a'] == null) {
+                return false;
+            }
+            curr = curr.children[c - 'a'];
+        }
+        return true;
     }
 }
 
